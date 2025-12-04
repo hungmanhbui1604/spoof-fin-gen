@@ -1,42 +1,25 @@
 import torchvision.transforms as transforms
 
-def create_transform():
+def create_transform(image_size=256, alpha=1.2):
     """
     Create transform pipeline for fingerprint images for CycleGAN training.
 
     Pipeline:
-    1. Resize to 286x286
-    2. Random crop to 256x256
+    1. Resize to image_size * alpha
+    2. Random crop to image_size
     3. Random horizontal flip
     4. Normalize to [-1, 1]
+
+    Args:
+        image_size (int): Target image size for random crop (default: 256)
+        alpha (float): Multiplier for initial resize (default: 1.2, which gives 286 for 256 image)
     """
+    resize_size = int(image_size * alpha)
+
     return transforms.Compose([
-        transforms.Resize(286),  # Resize to 286x286
-        transforms.RandomCrop(256),  # Random crop to 256x256
+        transforms.Resize(resize_size),  # Resize to image_size * alpha
+        transforms.RandomCrop(image_size),  # Random crop to image_size
         transforms.RandomHorizontalFlip(),  # Random horizontal flip
         transforms.ToTensor(),  # Convert to tensor [0, 1]
         transforms.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])  # Normalize to [-1, 1]
     ])
-
-# Example usage
-if __name__ == "__main__":
-    from PIL import Image
-    import numpy as np
-
-    # Test the transform
-    print("Testing create_transform...")
-
-    # Create transform
-    transform = create_transform()
-    print(f"Transform pipeline: {transform}")
-
-    # Create a dummy image for testing
-    dummy_image = Image.new('RGB', (300, 400), (128, 128, 128))
-    print(f"Original image size: {dummy_image.size}")
-
-    # Apply transform
-    transformed = transform(dummy_image)
-    print(f"Transformed tensor shape: {transformed.shape}")
-    print(f"Tensor range: [{transformed.min().item():.3f}, {transformed.max().item():.3f}]")
-
-    print("Transform test completed successfully!")

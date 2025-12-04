@@ -57,43 +57,43 @@ class FingerprintDataset(Dataset):
         return image
 
 
-def create_data_loaders(domain1_path: str, domain2_path: str,
+def create_data_loaders(domainA_path: str, domainB_path: str,
                        batch_size: int = 1, transform=None,
-                       num_workers: int = 4) -> Tuple[DataLoader, DataLoader]:
+                       num_workers: int = 0) -> Tuple[DataLoader, DataLoader]:
     """
     Create data loaders for CycleGAN training using two domain paths.
 
     Args:
-        domain1_path: Path to images for domain 1
-        domain2_path: Path to images for domain 2
+        domainA_path: Path to images for domain A
+        domainB_path: Path to images for domain B
         batch_size: Batch size for data loaders
         transform: Transform to be applied to images
         num_workers: Number of worker processes for data loading
 
     Returns:
-        Tuple of (domain1_dataloader, domain2_dataloader)
+        Tuple of (domainA_dataloader, domainB_dataloader)
     """
 
     # Create datasets for the two domains
-    domain1_dataset = FingerprintDataset(
-        image_dir=domain1_path,
+    domainA_dataset = FingerprintDataset(
+        image_dir=domainA_path,
         transform=transform
     )
 
-    domain2_dataset = FingerprintDataset(
-        image_dir=domain2_path,
+    domainB_dataset = FingerprintDataset(
+        image_dir=domainB_path,
         transform=transform
     )
 
-    print(f"Domain 1 ({domain1_path}): {len(domain1_dataset)} images")
-    print(f"Domain 2 ({domain2_path}): {len(domain2_dataset)} images")
+    print(f"Domain A: {len(domainA_dataset)} images")
+    print(f"Domain B: {len(domainB_dataset)} images")
 
     # Use pin_memory only when CUDA is available
     use_pin_memory = torch.cuda.is_available()
 
     # Create data loaders
-    domain1_loader = DataLoader(
-        domain1_dataset,
+    domainA_loader = DataLoader(
+        domainA_dataset,
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
@@ -101,8 +101,8 @@ def create_data_loaders(domain1_path: str, domain2_path: str,
         pin_memory=use_pin_memory
     )
 
-    domain2_loader = DataLoader(
-        domain2_dataset,
+    domainB_loader = DataLoader(
+        domainB_dataset,
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
@@ -110,44 +110,4 @@ def create_data_loaders(domain1_path: str, domain2_path: str,
         pin_memory=use_pin_memory
     )
 
-    return domain1_loader, domain2_loader
-
-if __name__ == "__main__":
-    import torchvision.transforms as transforms
-    from transform import create_fingerprint_transform
-
-    # Test the data loader
-    print("Creating data loaders...")
-
-    # Create transform for testing
-    transform = create_fingerprint_transform(
-        image_size=(256, 256),
-        resize_size=286,
-        normalize_range=(-1.0, 1.0)
-    )
-
-    # Define domain paths
-    domain1_path = "./data/foreground_2015/CrossMatch/Train/Spoof/Body Double"
-    domain2_path = "/home/hung/projects/spoof-fin-gen/data/foreground_2015/CrossMatch/Train/Spoof/Ecoflex"
-
-    # Create data loaders
-    domain1_loader, domain2_loader = create_data_loaders(
-        domain1_path=domain1_path,
-        domain2_path=domain2_path,
-        batch_size=2,
-        transform=transform,
-        num_workers=4
-    )
-
-    print(f"Domain 1 loader: {len(domain1_loader)} batches")
-    print(f"Domain 2 loader: {len(domain2_loader)} batches")
-
-    # Test loading a batch
-    for i, (batch1, batch2) in enumerate(zip(domain1_loader, domain2_loader)):
-        print(f"Batch {i}: Domain 1 shape={batch1.shape}, Domain 2 shape={batch2.shape}")
-        print(f"Batch {i}: Domain 1 range=[{batch1.min().item():.3f}, {batch1.max().item():.3f}]")
-        print(f"Batch {i}: Domain 2 range=[{batch2.min().item():.3f}, {batch2.max().item():.3f}]")
-        if i >= 2:  # Only show first few batches
-            break
-
-    print("Data loader test completed successfully!")
+    return domainA_loader, domainB_loader

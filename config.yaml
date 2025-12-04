@@ -1,0 +1,46 @@
+# CycleGAN Configuration for Fingerprint Spoofing Generation
+
+# Model Configuration
+input_channels: 3          # Number of input channels (3 for RGB)
+output_channels: 3         # Number of output channels (3 for RGB)
+ngf: 64                    # Number of generator filters in first conv layer
+ndf: 64                    # Number of discriminator filters in first conv layer
+n_residual_blocks: 9       # Number of residual blocks in generators
+n_layers: 3                # Number of convolutional layers in discriminator
+buffer_size: 50            # Max size of buffer
+
+# Data Configuration
+domainA_path: "data/foreground_2015/CrossMatch/Train/Spoof/Body Double"   # Path to live fingerprint images
+domainB_path: "data/foreground_2015/CrossMatch/Train/Spoof/Ecoflex"       # Path to spoof fingerprint images
+
+# Data loading parameters
+batch_size: 1              # Batch size for training
+num_workers: 4             # Number of worker processes for data loading
+
+# Transform Configuration
+image_size: 256            # Target image size for random crop
+alpha: 1.2                 # Multiplier for initial resize (gives 286 for 256 image)
+
+# Training Configuration
+lr: 0.0002                # Learning rates
+
+b1: 0.5                   # Beta values for Adam optimizer             
+b2: 0.999
+
+# Loss weights
+lambda_cyc: 10.0          # Weight for cycle consistency loss
+lambda_id: 5.0            # Weight for identity loss
+
+# Training schedule
+epoch: 0                 # Start epoch
+n_epochs: 200            # Total number of training epochs
+decay_epoch: 100         # Epoch to start learning rate decay
+
+# Checkpoint and Logging
+checkpoint_dir: "checkpoints"   # Directory to save model checkpoints
+sample_dir: "samples"           # Directory to save generated samples
+save_interval: 20               # Save checkpoint every N epochs
+load_path: null                 # Path to load checkpoint from (set to null to start fresh)
+
+# Random Seed (for reproducibility)
+seed: 42

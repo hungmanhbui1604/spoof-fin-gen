@@ -1,8 +1,8 @@
 ## Questions?
 1. Approach: 
 - CycleGAN: Style Transfer: Live --> Spoof, Spoof --> New Spoof
-- StyleGAN: 
 - DCGAN / WGAN / WGAN-GP: Live --> Live, Spoof --> Spoof
+- StyleGAN: 
 
 2. Dataset:
 - 1 year - 1 sensor
