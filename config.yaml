@@ -10,8 +10,8 @@ n_layers: 3                # Number of convolutional layers in discriminator
 buffer_size: 50            # Max size of buffer
 
 # Data Configuration
-domainA_path: "data/foreground_2015/CrossMatch/Train/Spoof/Body Double"   # Path to live fingerprint images
-domainB_path: "data/foreground_2015/CrossMatch/Train/Spoof/Ecoflex"       # Path to spoof fingerprint images
+domainA_path: ""   # Path to live fingerprint images
+domainB_path: ""       # Path to spoof fingerprint images
 
 # Data loading parameters
 batch_size: 1              # Batch size for training
