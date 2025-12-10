@@ -10,3 +10,6 @@ PyYAML>=5.4.0
 
 # Optional: For progress bars
 tqdm>=4.62.0
+
+# Visualization
+matplotlib>=3.3.0
